@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <title>Veno Clicker</title>
+
+  <!-- POPUNDER #1 -->
+  <script src="https://pl28566218.effectivegatecpm.com/a0/43/e3/a043e350c28e267428053c9ac9bc1f76.js"></script>
+
+  <!-- POPUNDER #2 -->
+  <script src="https://pl28586282.effectivegatecpm.com/38/c1/d1/38c1d133ae69c9bd9e0d2e2d85d289a9.js"></script>
+
+  <!-- POPUNDER #3 -->
+  <script src="https://pl28586326.effectivegatecpm.com/02/63/1c/02631cfa3b9e197ffa2117e8c1084fb4.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #111;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ad {
+      background: #333;
+      color: #aaa;
+      padding: 15px;
+      margin: 10px;
+      border: 1px dashed #555;
+    }
+
+    #veno {
+      font-size: 32px;
+      margin: 30px 0 10px 0;
+    }
+
+    #clickBtn {
+      font-size: 22px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 10px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+
+    #clickBtn:active {
+      transform: scale(0.95);
+    }
+
+    #message {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #0f0;
+      min-height: 24px;
+    }
+
+    #popupAd {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    #popupContent {
+      background: #222;
+      padding: 25px;
+      border-radius: 12px;
+      width: 80%;
+      max-width: 300px;
+      color: #fff;
+      border: 2px solid #555;
+    }
+
+    #closeAd {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #f44336;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Felső reklám helye -->
+  <div class="ad">
+    FELSŐ REKLÁM HELYE
+  </div>
+
+  <div id="veno">Veno: 0</div>
+
+  <button id="clickBtn">KATTINTS IDE</button>
+
+  <div id="message"></div>
+
+  <!-- Alsó reklám helye -->
+  <div class="ad">
+    ALSÓ REKLÁM HELYE
+  </div>
+
+  <div id="popupAd">
+    <div id="popupContent">
+      <h3>Reklám</h3>
+      <p>Itt jelenik meg a felugró reklám.</p>
+      <button id="closeAd">Bezárás</button>
+    </div>
+  </div>
+
+  <script>
+    let veno = 0;
+    let clicks = 0;
+
+    const venoDisplay = document.getElementById("veno");
+    const message = document.getElementById("message");
+    const popupAd = document.getElementById("popupAd");
+    const closeAd = document.getElementById("closeAd");
+
+    document.getElementById("clickBtn").addEventListener("click", () => {
+      clicks++;
+      veno++;
+
+      venoDisplay.textContent = "Veno: " + veno;
+      message.textContent = "+1 Veno 🎉";
+
+      if (clicks % 5 === 0) {
+        popupAd.style.display = "flex";
+      }
+
+      setTimeout(() => {
+        message.textContent = "";
+      }, 1000);
+    });
+
+    closeAd.addEventListener("click", () => {
+      popupAd.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
